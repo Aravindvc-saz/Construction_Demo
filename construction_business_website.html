@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Professional construction, renovation and infrastructure services.">
+  <title>Buildora Constructions | Building Better Futures</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #687582;
+      --accent: #e5a323;
+      --line: #e9edf0;
+      --soft: #f7f9fa;
+      --white: #fff;
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: var(--white); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    .topbar { background: var(--ink); color: #dce2e7; font-size: 12px; padding: 8px 0; }
+    .topbar .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 21px; font-weight: 800; letter-spacing: -.7px; }
+    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; background: var(--accent); color: #17212b; font-weight: 900; clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); }
+    .brand small { display: block; color: var(--muted); font-size: 9px; letter-spacing: 2px; font-weight: 700; margin-top: -4px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 13px; font-weight: 700; }
+    .nav-links a:hover { color: #b87909; }
+    .nav-cta, .btn { display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: #17212b; padding: 13px 20px; border-radius: 3px; font-size: 13px; font-weight: 800; transition: .2s; border: 0; cursor: pointer; }
+    .nav-cta:hover, .btn:hover { background: #f0b83f; transform: translateY(-2px); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: white; padding: 9px 12px; font-size: 20px; border-radius: 4px; }
+    .hero { min-height: 610px; position: relative; display: flex; align-items: center; overflow: hidden; background: #25313b; color: white; }
+    .slides, .slide { position: absolute; inset: 0; }
+    .slide { opacity: 0; transition: opacity 1s ease; background-size: cover; background-position: center; }
+    .slide.active { opacity: 1; }
+    .slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,20,27,.82) 0%, rgba(12,20,27,.58) 48%, rgba(12,20,27,.12) 100%); }
+    .hero-content { position: relative; z-index: 2; width: min(var(--max), calc(100% - 40px)); margin: auto; padding: 90px 0 110px; }
+    .eyebrow { color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: 2.4px; text-transform: uppercase; margin-bottom: 17px; }
+    h1 { font-size: clamp(39px, 5.8vw, 68px); line-height: 1.06; letter-spacing: -2px; max-width: 690px; margin-bottom: 22px; }
+    .hero-content p { max-width: 540px; color: #e1e5e8; font-size: 16px; margin-bottom: 30px; }
+    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; }
+    .btn-outline { display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.75); color: white; padding: 12px 20px; border-radius: 3px; font-size: 13px; font-weight: 700; }
+    .slider-controls { position: absolute; z-index: 3; right: max(20px, calc((100% - var(--max))/2)); bottom: 34px; display: flex; align-items: center; gap: 9px; }
+    .dot { width: 9px; height: 9px; border: 1px solid white; border-radius: 50%; background: transparent; cursor: pointer; }
+    .dot.active { background: var(--accent); border-color: var(--accent); width: 25px; border-radius: 10px; }
+    .slide-arrow { width: 37px; height: 37px; border: 1px solid rgba(255,255,255,.6); color: white; background: rgba(0,0,0,.18); cursor: pointer; border-radius: 50%; font-size: 17px; }
+    .stats { background: white; box-shadow: 0 12px 35px rgba(20,35,48,.08); position: relative; z-index: 4; margin-top: -1px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); }
+    .stat { padding: 27px 20px; border-right: 1px solid var(--line); text-align: center; }
+    .stat:last-child { border: 0; }
+    .stat strong { display: block; color: var(--ink); font-size: 29px; line-height: 1.2; }
+    .stat span { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+    section { padding: 88px 0; }
+    .section-head { max-width: 650px; margin-bottom: 38px; }
+    .section-head h2 { font-size: clamp(29px, 4vw, 42px); line-height: 1.15; letter-spacing: -1.2px; margin-bottom: 13px; }
+    .section-head p { color: var(--muted); font-size: 15px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .about-photo { position: relative; }
+    .about-photo img { height: 430px; object-fit: cover; border-radius: 4px; }
+    .photo-note { position: absolute; right: -18px; bottom: 22px; background: var(--accent); padding: 19px 24px; font-weight: 800; font-size: 14px; box-shadow: 0 10px 24px #0002; }
+    .about-copy h2 { font-size: clamp(30px,4vw,43px); line-height: 1.12; letter-spacing: -1.3px; margin-bottom: 18px; }
+    .about-copy p { color: var(--muted); margin-bottom: 17px; }
+    .check-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0 28px; font-size: 13px; font-weight: 700; }
+    .check-list span::before { content: "✓"; color: #bd8114; font-weight: 900; margin-right: 8px; }
+    .services { background: var(--soft); }
+    .service-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .service-card { background: white; border: 1px solid var(--line); padding: 28px; transition: .25s; }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(20,35,48,.08); }
+    .service-icon { width: 48px; height: 48px; display: grid; place-items: center; background: #fff4dc; color: #a66d05; font-size: 22px; border-radius: 50%; margin-bottom: 20px; }
+    .service-card h3 { font-size: 18px; margin-bottom: 10px; }
+    .service-card p { color: var(--muted); font-size: 13px; }
+    .projects-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 18px; }
+    .project { position: relative; min-height: 285px; overflow: hidden; border-radius: 3px; background: #dce1e5; }
+    .project img { height: 100%; min-height: 285px; object-fit: cover; transition: transform .5s; }
+    .project:hover img { transform: scale(1.06); }
+    .project-label { position: absolute; inset: auto 0 0; color: white; padding: 45px 20px 18px; background: linear-gradient(transparent,rgba(0,0,0,.78)); }
+    .project-label small { color: var(--accent); text-transform: uppercase; font-size: 10px; letter-spacing: 1.5px; font-weight: 800; }
+    .project-label h3 { font-size: 18px; }
+    .why { background: var(--ink); color: white; }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+    .why .section-head p { color: #c0c9d0; }
+    .why-list { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .why-item { border-top: 1px solid #43505a; padding-top: 17px; }
+    .why-item strong { display: block; color: var(--accent); font-size: 17px; margin-bottom: 6px; }
+    .why-item span { color: #c0c9d0; font-size: 13px; }
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 55px; }
+    .contact-info p { color: var(--muted); margin: 12px 0 24px; }
+    .contact-detail { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .contact-detail b { display: block; font-size: 11px; color: #a66d05; letter-spacing: 1px; text-transform: uppercase; }
+    form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    input, textarea, select { width: 100%; border: 1px solid #dfe4e8; padding: 14px; font: inherit; font-size: 13px; outline: none; background: white; border-radius: 2px; }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+    textarea { grid-column: 1/-1; min-height: 125px; resize: vertical; }
+    form button { grid-column: 1/-1; justify-self: start; }
+    footer { background: #111a22; color: #c3cbd1; padding: 28px 0; font-size: 12px; }
+    footer .container { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 850px) {
+      .nav-links { display: none; position: absolute; top: 78px; left: 0; right: 0; background: white; padding: 20px; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 18px; }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: block; }
+      .nav-cta { display: none; }
+      .about-grid, .why-grid, .contact-grid { grid-template-columns: 1fr; gap: 35px; }
+      .service-grid { grid-template-columns: repeat(2,1fr); }
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+      .project:first-child { grid-column: 1/-1; }
+    }
+    @media (max-width: 560px) {
+      .container, .hero-content { width: min(100% - 30px, var(--max)); }
+      .hero { min-height: 590px; }
+      .hero-content { padding: 75px 0 100px; }
+      h1 { letter-spacing: -1.2px; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      section { padding: 65px 0; }
+      .service-grid, .projects-grid, .why-list { grid-template-columns: 1fr; }
+      .project:first-child { grid-column: auto; }
+      .about-photo img { height: 310px; }
+      .photo-note { right: 0; }
+      .check-list { grid-template-columns: 1fr; }
+      form { grid-template-columns: 1fr; }
+      textarea, form button { grid-column: auto; }
+      .slider-controls { right: 15px; bottom: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container"><span>Building trust. Delivering quality.</span><span>✉ info@buildora.com &nbsp; | &nbsp; ☎ +91 98765 43210</span></div>
+  </div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home"><span class="brand-mark">B</span><span>BUILDORA<small>CONSTRUCTIONS</small></span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#services">SERVICES</a><a href="#projects">PROJECTS</a><a href="#contact">CONTACT</a>
+      </nav>
+      <a class="nav-cta" href="#contact">GET A QUOTE ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="slides" aria-hidden="true">
+        <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85')"></div>
+        <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=2000&q=85')"></div>
+        <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85')"></div>
+      </div>
+      <div class="hero-content">
+        <div class="eyebrow">We build more than structures</div>
+        <h1>Building Your Vision. Creating Your Future.</h1>
+        <p>From thoughtful planning to the final finishing touch, we deliver dependable construction solutions designed around your goals.</p>
+        <div class="hero-actions"><a class="btn" href="#contact">START YOUR PROJECT ↗</a><a class="btn-outline" href="#projects">EXPLORE OUR WORK</a></div>
+      </div>
+      <div class="slider-controls">
+        <button class="slide-arrow" id="prevSlide" aria-label="Previous slide">‹</button>
+        <button class="dot active" aria-label="Show slide 1"></button><button class="dot" aria-label="Show slide 2"></button><button class="dot" aria-label="Show slide 3"></button>
+        <button class="slide-arrow" id="nextSlide" aria-label="Next slide">›</button>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="container stats-grid">
+        <div class="stat"><strong>10+</strong><span>Years of experience</span></div>
+        <div class="stat"><strong>120+</strong><span>Projects completed</span></div>
+        <div class="stat"><strong>85+</strong><span>Happy clients</span></div>
+        <div class="stat"><strong>100%</strong><span>Commitment to quality</span></div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-photo">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1100&q=85" alt="Construction team working at a site">
+          <div class="photo-note">Built on trust.<br>Made to last.</div>
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">Who we are</div>
+          <h2>Quality construction starts with a strong foundation.</h2>
+          <p>Buildora Constructions is committed to creating spaces that combine practical design, lasting quality and reliable project delivery. We work closely with every client to understand their needs and turn ideas into well-built spaces.</p>
+          <p>Our team focuses on clear communication, careful planning, workmanship and attention to detail at every stage.</p>
+          <div class="check-list"><span>Residential construction</span><span>Commercial projects</span><span>Transparent estimates</span><span>On-time execution</span></div>
+          <a class="btn" href="#services">DISCOVER OUR SERVICES</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">What we do</div><h2>Complete solutions for every build.</h2><p>Whether you are planning a new home, upgrading a workspace or developing a property, we bring the right people and process together.</p></div>
+        <div class="service-grid">
+          <article class="service-card"><div class="service-icon">⌂</div><h3>Residential Construction</h3><p>Thoughtfully planned homes built around your lifestyle, requirements and budget.</p></article>
+          <article class="service-card"><div class="service-icon">▦</div><h3>Commercial Buildings</h3><p>Functional commercial spaces with a focus on quality, usability and long-term value.</p></article>
+          <article class="service-card"><div class="service-icon">⚒</div><h3>Renovation & Remodeling</h3><p>Refresh, improve and reimagine existing spaces with dependable renovation work.</p></article>
+          <article class="service-card"><div class="service-icon">✎</div><h3>Planning & Design</h3><p>Practical project planning and design coordination to help move your idea forward.</p></article>
+          <article class="service-card"><div class="service-icon">▤</div><h3>Interior Works</h3><p>Finishing and interior solutions that make your space comfortable and complete.</p></article>
+          <article class="service-card"><div class="service-icon">◈</div><h3>Project Management</h3><p>Coordinated execution, progress monitoring and communication throughout the project.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Selected work</div><h2>Spaces shaped with purpose.</h2><p>A selection of project types that reflect our focus on thoughtful planning and quality execution.</p></div>
+        <div class="projects-grid">
+          <article class="project"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85" alt="Modern residential building"><div class="project-label"><small>Residential</small><h3>Contemporary Family Home</h3></div></article>
+          <article class="project"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85" alt="Modern commercial office interior"><div class="project-label"><small>Commercial</small><h3>Modern Office Space</h3></div></article>
+          <article class="project"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85" alt="Modern home interior"><div class="project-label"><small>Interiors</small><h3>Elegant Living Space</h3></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="why">
+      <div class="container why-grid">
+        <div class="section-head"><div class="eyebrow">Why choose us</div><h2>Dependable work. Clear communication. Lasting value.</h2><p>We believe a successful project is not only about the finished building. It is also about the experience of getting there.</p><a class="btn" href="#contact">LET'S DISCUSS YOUR PROJECT</a></div>
+        <div class="why-list">
+          <div class="why-item"><strong>01 / Quality first</strong><span>Careful workmanship and attention to detail at every stage.</span></div>
+          <div class="why-item"><strong>02 / Clear updates</strong><span>Practical communication so you know how your project is progressing.</span></div>
+          <div class="why-item"><strong>03 / Planned delivery</strong><span>Organized execution with a focus on timelines and coordination.</span></div>
+          <div class="why-item"><strong>04 / Client focused</strong><span>Solutions shaped around your requirements and project priorities.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info"><div class="eyebrow">Get in touch</div><h2 style="font-size:40px;line-height:1.12;letter-spacing:-1px">Let's build something great together.</h2><p>Tell us a little about your project. Our team will get in touch to discuss the next steps.</p>
+          <div class="contact-detail"><b>Call us</b>+91 98765 43210</div>
+          <div class="contact-detail"><b>Email</b>info@buildora.com</div>
+          <div class="contact-detail"><b>Visit</b>Your business address, City, Tamil Nadu</div>
+        </div>
+        <form id="contactForm">
+          <input name="name" placeholder="Your name" required>
+          <input name="phone" placeholder="Phone number" required>
+          <input name="email" type="email" placeholder="Email address">
+          <select name="service"><option value="">Select a service</option><option>Residential Construction</option><option>Commercial Construction</option><option>Renovation</option><option>Interior Works</option><option>Other</option></select>
+          <textarea name="message" placeholder="Tell us about your project"></textarea>
+          <button class="btn" type="submit">SEND ENQUIRY ↗</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container"><span>© <span id="year"></span> Buildora Constructions. All rights reserved.</span><span>Website Developed By Aravind VC Tech</span></div></footer>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const dots = [...document.querySelectorAll('.dot')];
+    let current = 0;
+    let timer;
+    function showSlide(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
+    }
+    function restartTimer() {
+      clearInterval(timer);
+      timer = setInterval(() => showSlide(current + 1), 5000);
+    }
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { showSlide(i); restartTimer(); }));
+    document.getElementById('prevSlide').addEventListener('click', () => { showSlide(current - 1); restartTimer(); });
+    document.getElementById('nextSlide').addEventListener('click', () => { showSlide(current + 1); restartTimer(); });
+    restartTimer();
+
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const data = new FormData(this);
+      const subject = encodeURIComponent('New construction enquiry from ' + data.get('name'));
+      const body = encodeURIComponent(
+        'Name: ' + data.get('name') + '\nPhone: ' + data.get('phone') +
+        '\nEmail: ' + data.get('email') + '\nService: ' + data.get('service') +
+        '\nProject details: ' + data.get('message')
+      );
+      window.location.href = 'mailto:info@buildora.com?subject=' + subject + '&body=' + body;
+    });
+  </script>
+</body>
+</html>
